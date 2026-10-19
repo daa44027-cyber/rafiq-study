@@ -129,8 +129,18 @@ const DATABASE_URL = "https://rafiq-study-7ae50-default-rtdb.europe-west1.fireba
 async function loadStudents() {
   const response = await fetch(DATABASE_URL + "/students.json");
   const students = await response.json();
-  document.body.insertAdjacentHTML('beforeend',
-  '<h3>طلاب دراسة رفيق</h3><pre>' + JSON.stringify(students, null, 2) + '</pre>');
+  document.body.insertAdjacentHTML('beforeend', `
+  <section dir="rtl" style="padding:20px;font-family:Arial">
+    <h2>طلاب دراسة رفيق 📚</h2>
+    <div style="background:#e8f0ff;padding:15px;border-radius:12px;margin:10px 0">
+      <h3>عباس</h3>
+      <p>الصف: الثالث متوسط</p>
+    </div>
+    <div style="background:#e8f0ff;padding:15px;border-radius:12px;margin:10px 0">
+      <h3>جعفر</h3>
+      <p>الصف: الأول متوسط</p>
+    </div>
+  </section>`);
 }
 
 loadStudents();

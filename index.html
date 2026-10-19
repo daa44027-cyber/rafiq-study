@@ -129,7 +129,8 @@ const DATABASE_URL = "https://rafiq-study-7ae50-default-rtdb.europe-west1.fireba
 async function loadStudents() {
   const response = await fetch(DATABASE_URL + "/students.json");
   const students = await response.json();
-  console.log("طلاب دراسة رفيق:", students);
+  document.body.insertAdjacentHTML('beforeend',
+  '<h3>طلاب دراسة رفيق</h3><pre>' + JSON.stringify(students, null, 2) + '</pre>');
 }
 
 loadStudents();

@@ -159,8 +159,44 @@ async function loadStudents() {
   <li>الكيمياء</li>
   <li>الفيزياء</li>
 </ul>
-    </div>
-  </section>`);
+    </div>  <h2>📅 المهام اليومية</h2>
+
+  <div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
+    <h3>مهام عباس — الثالث متوسط</h3>
+    <label><input type="checkbox"> مراجعة التربية الإسلامية</label><br>
+    <label><input type="checkbox"> حل تمارين الرياضيات</label><br>
+    <label><input type="checkbox"> مراجعة اللغة العربية</label><br>
+    <label><input type="checkbox"> دراسة اللغة الإنكليزية</label>
+  </div>
+
+  <div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
+    <h3>مهام جعفر — الأول متوسط</h3>
+    <label><input type="checkbox"> مراجعة التربية الإسلامية</label><br>
+    <label><input type="checkbox"> حل تمارين الرياضيات</label><br>
+    <label><input type="checkbox"> مراجعة اللغة العربية</label><br>
+    <label><input type="checkbox"> دراسة اللغة الإنكليزية</label>
+  </div><h2>📝 الاختبارات والدرجات</h2>
+
+<div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
+  <h3>اختبار عباس — الثالث متوسط</h3>
+  <p>إذا كان 3س = 18، شكد قيمة س؟</p>
+  <label><input type="radio" name="abbasQuiz" value="0"> 3</label><br>
+  <label><input type="radio" name="abbasQuiz" value="1"> 6</label><br>
+  <label><input type="radio" name="abbasQuiz" value="0"> 9</label><br>
+  <button onclick="document.getElementById('abbasResult').textContent='الدرجة: '+(document.querySelector('input[name=abbasQuiz]:checked')?.value==='1'?'100%':'0%')">تصحيح الإجابة</button>
+  <p id="abbasResult">الدرجة تظهر هنا</p>
+</div>
+
+<div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
+  <h3>اختبار جعفر — الأول متوسط</h3>
+  <p>شكد ناتج 6 × 4؟</p>
+  <label><input type="radio" name="jafarQuiz" value="0"> 18</label><br>
+  <label><input type="radio" name="jafarQuiz" value="1"> 24</label><br>
+  <label><input type="radio" name="jafarQuiz" value="0"> 30</label><br>
+  <button onclick="document.getElementById('jafarResult').textContent='الدرجة: '+(document.querySelector('input[name=jafarQuiz]:checked')?.value==='1'?'100%':'0%')">تصحيح الإجابة</button>
+  <p id="jafarResult">الدرجة تظهر هنا</p>
+</div>
+  </section>`);  
 }
 
 loadStudents();

@@ -123,5 +123,15 @@ label{font-size:13px;font-weight:700;display:block;margin:10px 0 6px}input,selec
  render();showTimer();
 })();
 </script>
-</body>
+</body><script>
+const DATABASE_URL = "الصق_رابط_قاعدة_البيانات_هنا";
+
+async function loadStudents() {
+  const response = await fetch(DATABASE_URL + "/students.json");
+  const students = await response.json();
+  console.log("طلاب دراسة رفيق:", students);
+}
+
+loadStudents();
+</script>
 </html><script src="app.js"></script>

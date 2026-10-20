@@ -1,204 +1,280 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#176b45">
-<title>رفيق الدراسة | مغامرتك تبدأ هنا</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق الدراسة 📚</title>
 <style>
-:root{--green:#176b45;--green2:#e4f5e9;--ink:#183329;--muted:#60766b;--bg:#f4faf6;--gold:#ffcf59;--line:#dcebe1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:16px 14px 36px}.hero{background:linear-gradient(135deg,#145b3c,#258456);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 8px 22px #145b3c20}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px}.badge{background:#ffffff20;border:1px solid #ffffff40;border-radius:99px;padding:7px 11px;font-size:13px}
-h1{font-size:27px;line-height:1.35;margin:20px 0 8px}.hero p{margin:0;color:#e6f7ec;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff18;border-radius:14px;padding:10px;text-align:center}.stat strong{display:block;font-size:20px}.stat span{font-size:12px;color:#e3f5e9}
-section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 3px 12px #163b2410}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stage{border:1px solid var(--line);border-radius:15px;padding:12px 6px;text-align:center;background:#f8fcf9}.stage .emoji{font-size:25px;display:block;margin-bottom:6px}.stage strong{display:block;font-size:13px}.stage small{color:var(--muted);font-size:11px}.stage.active{background:#e6f6eb;border:2px solid #54a977}.stage.locked{opacity:.55}
-label{font-size:13px;font-weight:700;display:block;margin:10px 0 6px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #cfe0d4;border-radius:12px;background:#fff;color:var(--ink);outline-color:#319363}button{border:0;border-radius:12px;padding:12px 14px;font-weight:750;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:var(--green2);color:var(--green)}.danger{background:#fff0ef;color:#a4332b}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.timer{font-size:40px;font-weight:850;text-align:center;letter-spacing:1px;margin:8px 0}.timer-note{text-align:center;color:var(--muted);font-size:13px}.timer-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}.timer-actions button{min-width:100px}.progress{height:9px;background:#e9f2eb;border-radius:99px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#42a36b;transition:width .2s}
-.tasks{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px}.task input{width:20px;height:20px;accent-color:var(--green)}.task .tasktext{flex:1;min-width:0;overflow-wrap:anywhere}.task.done .tasktext{text-decoration:line-through;color:#829188}.empty{padding:15px;text-align:center;color:var(--muted);background:#f8fcf9;border-radius:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 8px;line-height:1.7}
-@media(min-width:560px){main{padding:24px}.hero{padding:28px}.map{gap:12px}.stage{padding:16px 8px}}
+body{margin:0;background:#f2f8f3;color:#193b2a;font-family:Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:15px}
+header{background:#176b45;color:white;padding:22px;border-radius:18px}
+section{background:white;padding:16px;margin:14px 0;border-radius:16px;border:1px solid #dcebe1}
+h2{color:#176b45;font-size:20px}
+.student{background:#e8f0ff;padding:12px;border-radius:12px;margin:10px 0}
+button,select,input{font:inherit;padding:10px;border-radius:9px}
+button{background:#176b45;color:white;border:0;margin:5px 0}
+input[type=text],select{width:100%;box-sizing:border-box;border:1px solid #ccc}
+.task{padding:10px;border-bottom:1px solid #ddd}
+.task label{display:inline}
+.small{font-size:13px;color:#63766a}
 </style>
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="top"><div class="brand">🌿 رفيق الدراسة</div><div class="badge">🗺️ مغامرة التعلّم</div></div>
-    <h1>مستعد تصعد للمرحلة الجاية؟</h1>
-    <p>كل واجب تكمّله هو خطوة بمغامرتك. تعلّم بهدوء، جرّب، وإذا أخطأت تعلّم من الخطأ.</p>
-    <div class="stats">
-      <div class="stat"><strong id="points">0</strong><span>⭐ نقاطك</span></div>
-      <div class="stat"><strong id="doneCount">0</strong><span>✅ مهام مكتملة</span></div>
-      <div class="stat"><strong id="level">1</strong><span>🧭 مرحلتك</span></div>
-    </div>
-  </header>
+<header>
+<h1>🌿 رفيق الدراسة</h1>
+<p>كل مهمة تنجزها تقرّبك من النجاح!</p>
+<p>⭐ النقاط: <b id="points">0</b></p>
+<p>✅ المهام المكتملة: <b id="done">0</b></p>
+<p>🧭 المرحلة: <b id="level">1</b></p>
+</header>
 
-  <section>
-    <div class="section-head"><h2>🗺️ خريطة المغامرة</h2><span class="hint">افتح المراحل بالتدريج</span></div>
-    <div class="map">
-      <div class="stage active" id="stage1"><span class="emoji">🌳</span><strong>غابة البداية</strong><small>المرحلة 1</small></div>
-      <div class="stage locked" id="stage2"><span class="emoji">🏔️</span><strong>جبل المعرفة</strong><small>المرحلة 2</small></div>
-      <div class="stage locked" id="stage3"><span class="emoji">🚀</span><strong>فضاء الأبطال</strong><small>المرحلة 3</small></div>
-    </div>
-  </section>
+<section>
+<h2>👨‍🎓 الطلاب والمواد</h2>
+<div class="student">
+<h3>عباس — الثالث متوسط</h3>
+<p>التربية الإسلامية، اللغة العربية، اللغة الإنكليزية، الرياضيات، الاجتماعيات، الأحياء، الكيمياء، الفيزياء.</p>
+</div>
+<div class="student">
+<h3>جعفر — الأول متوسط</h3>
+<p>التربية الإسلامية، اللغة العربية، اللغة الإنكليزية، الرياضيات، الاجتماعيات، الأحياء، الكيمياء، الفيزياء.</p>
+</div>
+</section>
 
-  <section>
-    <div class="section-head"><h2>⏱️ تحدّي التركيز</h2><span class="hint">جلسة 20 دقيقة</span></div>
-    <div class="timer" id="timer">20:00</div>
-    <div class="timer-note" id="timerNote">اختار مهمة، واضغط ابدأ لما تكون مستعد.</div>
-    <div class="progress"><div id="timerProgress"></div></div>
-    <div class="timer-actions">
-      <button class="primary" id="startTimer">ابدأ</button>
-      <button class="secondary" id="pauseTimer">إيقاف مؤقت</button>
-      <button class="secondary" id="resetTimer">إعادة</button>
-    </div>
-  </section>
+<section>
+<h2>⏱️ تحدي التركيز — 20 دقيقة</h2>
+<h1 id="timer" style="text-align:center">20:00</h1>
+<p id="timerMsg">استعد للدراسة!</p>
+<button onclick="startTimer()">ابدأ</button>
+<button onclick="pauseTimer()">إيقاف مؤقت</button>
+<button onclick="resetTimer()">إعادة</button>
+</section>
 
-  <section>
-    <div class="section-head"><h2>🎒 شنو واجبك اليوم؟</h2><span class="hint">كل المواد</span></div>
-    <form id="taskForm">
-      <label for="subject">المادة</label>
-      <select id="subject">
-        <option>الرياضيات</option><option>العلوم</option><option>اللغة العربية</option><option>اللغة الإنكليزية</option><option>الاجتماعيات</option><option>الحاسوب</option><option>واجب آخر</option>
-      </select>
-      <label for="taskInput">اكتب المهمة</label>
-      <input id="taskInput" maxlength="140" placeholder="مثلاً: حل 5 مسائل رياضيات" required>
-      <div style="margin-top:10px"><button class="primary" type="submit" style="width:100%">➕ أضف للمغامرة</button></div>
-    </form>
-  </section>
+<section>
+<h2>🎒 إضافة مهمة</h2>
+<label>الطالب</label>
+<select id="student">
+<option value="عباس">عباس</option>
+<option value="جعفر">جعفر</option>
+</select>
+<label>المادة</label>
+<select id="subject">
+<option>التربية الإسلامية</option>
+<option>اللغة العربية</option>
+<option>اللغة الإنكليزية</option>
+<option>الرياضيات</option>
+<option>الاجتماعيات</option>
+<option>الأحياء</option>
+<option>الكيمياء</option>
+<option>الفيزياء</option>
+</select>
+<label>المهمة</label>
+<input id="taskText" type="text" maxlength="140" placeholder="مثلاً: حل تمارين الرياضيات">
+<button onclick="addTask()">➕ أضف المهمة</button>
+</section>
 
-  <section>
-    <div class="section-head"><h2>📚 مهامي</h2><span class="hint" id="taskSummary">ابدأ بمهمة بسيطة</span></div>
-    <div id="tasks" class="tasks"><div class="empty">ما عندك مهام بعد. أضف أول مهمة وابدأ المغامرة!</div></div>
-  </section>
-  <div class="footer">نسخة تجريبية من رفيق الدراسة 💚<br>المهام والنقاط تُحفظ على هذا الجهاز فقط. لا تدخل معلومات شخصية حساسة.</div>
+<section>
+<h2>📅 المهام اليومية</h2>
+<div id="tasks"></div>
+</section>
+
+<section>
+<h2>📝 الاختبارات والدرجات</h2>
+<div class="student">
+<h3>اختبار عباس — الثالث متوسط</h3>
+<p>إذا كان ٣س = ١٨، شكد قيمة س؟</p>
+<label><input type="radio" name="quizA" value="0"> ٣</label><br>
+<label><input type="radio" name="quizA" value="1"> ٦</label><br>
+<label><input type="radio" name="quizA" value="0"> ٩</label><br>
+<button onclick="checkQuiz('quizA','gradeA')">تصحيح الإجابة</button>
+<p id="gradeA">الدرجة: لم يُختبر بعد</p>
+</div>
+<div class="student">
+<h3>اختبار جعفر — الأول متوسط</h3>
+<p>شكد ناتج ٦ × ٤؟</p>
+<label><input type="radio" name="quizJ" value="0"> ١٨</label><br>
+<label><input type="radio" name="quizJ" value="1"> ٢٤</label><br>
+<label><input type="radio" name="quizJ" value="0"> ٣٠</label><br>
+<button onclick="checkQuiz('quizJ','gradeJ')">تصحيح الإجابة</button>
+<p id="gradeJ">الدرجة: لم يُختبر بعد</p>
+</div>
+</section>
+
+<section>
+<h2>☁️ حالة الحفظ</h2>
+<p id="saveStatus">البيانات محفوظة على هذا الجهاز.</p>
+<button onclick="syncFirebase()">محاولة المزامنة مع Firebase</button>
+<p class="small">المزامنة تحتاج صلاحيات كتابة صحيحة في Firebase.</p>
+</section>
 </main>
+
 <script>
-(() => {
- const KEY='rafiq-study-v2';
- const defaults={tasks:[],points:0,completed:0};
- let data;
- try{data=JSON.parse(localStorage.getItem(KEY))||defaults}catch(e){data=defaults}
- let seconds=1200, timerId=null;
- const $=id=>document.getElementById(id);
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
- function render(){
-   $('points').textContent=data.points;
-   $('doneCount').textContent=data.completed;
-   const level=data.completed>=10?3:data.completed>=5?2:1;
-   $('level').textContent=level;
-   [1,2,3].forEach(n=>{const el=$('stage'+n);el.classList.toggle('active',n===level);el.classList.toggle('locked',n>level)});
-   $('taskSummary').textContent=data.tasks.length?`${data.tasks.filter(t=>t.done).length} من ${data.tasks.length} مكتملة`:'ابدأ بمهمة بسيطة';
-   const root=$('tasks');root.innerHTML='';
-   if(!data.tasks.length){root.innerHTML='<div class="empty">ما عندك مهام بعد. أضف أول مهمة وابدأ المغامرة!</div>';return}
-   data.tasks.forEach(task=>{
-     const row=document.createElement('div');row.className='task'+(task.done?' done':'');
-     const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','إكمال المهمة');
-     check.addEventListener('change',()=>{
-       task.done=check.checked;
-       if(task.done){data.points+=10;data.completed+=1}else{data.points=Math.max(0,data.points-10);data.completed=Math.max(0,data.completed-1)}
-       save();render();
-     });
-     const txt=document.createElement('div');txt.className='tasktext';txt.textContent=`${task.subject}: ${task.text}`;
-     const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.setAttribute('aria-label','حذف المهمة');
-     del.addEventListener('click',()=>{if(task.done){data.points=Math.max(0,data.points-10);data.completed=Math.max(0,data.completed-1)}data.tasks=data.tasks.filter(t=>t.id!==task.id);save();render()});
-     row.append(check,txt,del);root.append(row);
-   });
- }
- $('taskForm').addEventListener('submit',e=>{
-   e.preventDefault();const text=$('taskInput').value.trim();if(!text)return;
-   data.tasks.push({id:Date.now(),subject:$('subject').value,text,done:false});save();render();$('taskInput').value='';
- });
- function showTimer(){
-   const m=Math.floor(seconds/60).toString().padStart(2,'0'),s=(seconds%60).toString().padStart(2,'0');
-   $('timer').textContent=`${m}:${s}`;$('timerProgress').style.width=`${(1200-seconds)/1200*100}%`;
- }
- $('startTimer').addEventListener('click',()=>{
-   if(timerId)return;
-   $('timerNote').textContent='ركز على مهمتك، كل خطوة تقرّبك من هدفك 💪';
-   timerId=setInterval(()=>{
-     if(seconds>0){seconds--;showTimer()}else{clearInterval(timerId);timerId=null;$('timerNote').textContent='أحسنت! انتهت جلسة التركيز. خذ استراحة قصيرة 🌟';$('timer').textContent='00:00'}
-   },1000);
- });
- $('pauseTimer').addEventListener('click',()=>{if(timerId){clearInterval(timerId);timerId=null;$('timerNote').textContent='أخذت إيقاف مؤقت. تگدر تكمل من تضغط ابدأ.'}});
- $('resetTimer').addEventListener('click',()=>{if(timerId)clearInterval(timerId);timerId=null;seconds=1200;showTimer();$('timerNote').textContent='اختار مهمة، واضغط ابدأ لما تكون مستعد.'});
- render();showTimer();
-})();
-</script>
-</body><script>
-const DATABASE_URL = "https://rafiq-study-7ae50-default-rtdb.europe-west1.firebasedatabase.app/";
+const DATABASE_URL =
+"https://rafiq-study-7ae50-default-rtdb.europe-west1.firebasedatabase.app";
 
-async function loadStudents() {
-  const response = await fetch(DATABASE_URL + "/students.json");
-  const students = await response.json();
-  document.body.insertAdjacentHTML('beforeend', `
-  <section dir="rtl" style="padding:20px;font-family:Arial">
-    <h2>طلاب دراسة رفيق 📚</h2>
-    <div style="background:#e8f0ff;padding:15px;border-radius:12px;margin:10px 0">
-      <h3>عباس</h3>
-      <p>الصف: الثالث متوسط</p><h4>المواد الدراسية 📚</h4>
-<ul>
-  <li>التربية الإسلامية</li>
-  <li>اللغة العربية</li>
-  <li>اللغة الإنكليزية</li>
-  <li>الرياضيات</li>
-  <li>الاجتماعيات</li>
-  <li>الأحياء</li>
-  <li>الكيمياء</li>
-  <li>الفيزياء</li>
-</ul>
-    </div>
-    <div style="background:#e8f0ff;padding:15px;border-radius:12px;margin:10px 0">
-      <h3>جعفر</h3>
-      <p>الصف: الأول متوسط</p><h4>المواد الدراسية 📚</h4>
-<ul>
-  <li>التربية الإسلامية</li>
-  <li>اللغة العربية</li>
-  <li>اللغة الإنكليزية</li>
-  <li>الرياضيات</li>
-  <li>الاجتماعيات</li>
-  <li>الأحياء</li>
-  <li>الكيمياء</li>
-  <li>الفيزياء</li>
-</ul>
-    </div>  <h2>📅 المهام اليومية</h2>
+const KEY = "rafiq-study-complete-v1";
+let data = {tasks:[], points:0, grades:{}, completed:0};
 
-  <div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
-    <h3>مهام عباس — الثالث متوسط</h3>
-    <label><input type="checkbox"> مراجعة التربية الإسلامية</label><br>
-    <label><input type="checkbox"> حل تمارين الرياضيات</label><br>
-    <label><input type="checkbox"> مراجعة اللغة العربية</label><br>
-    <label><input type="checkbox"> دراسة اللغة الإنكليزية</label>
-  </div>
+try {
+  const old = JSON.parse(localStorage.getItem(KEY));
+  if (old) data = {...data,...old};
+} catch(e) {}
 
-  <div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
-    <h3>مهام جعفر — الأول متوسط</h3>
-    <label><input type="checkbox"> مراجعة التربية الإسلامية</label><br>
-    <label><input type="checkbox"> حل تمارين الرياضيات</label><br>
-    <label><input type="checkbox"> مراجعة اللغة العربية</label><br>
-    <label><input type="checkbox"> دراسة اللغة الإنكليزية</label>
-  </div><h2>📝 الاختبارات والدرجات</h2>
-
-<div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
-  <h3>اختبار عباس — الثالث متوسط</h3>
-  <p>إذا كان 3س = 18، شكد قيمة س؟</p>
-  <label><input type="radio" name="abbasQuiz" value="0"> 3</label><br>
-  <label><input type="radio" name="abbasQuiz" value="1"> 6</label><br>
-  <label><input type="radio" name="abbasQuiz" value="0"> 9</label><br>
-  <button onclick="document.getElementById('abbasResult').textContent='الدرجة: '+(document.querySelector('input[name=abbasQuiz]:checked')?.value==='1'?'100%':'0%')">تصحيح الإجابة</button>
-  <p id="abbasResult">الدرجة تظهر هنا</p>
-</div>
-
-<div style="background:#fff;padding:15px;border-radius:12px;margin:10px 0">
-  <h3>اختبار جعفر — الأول متوسط</h3>
-  <p>شكد ناتج 6 × 4؟</p>
-  <label><input type="radio" name="jafarQuiz" value="0"> 18</label><br>
-  <label><input type="radio" name="jafarQuiz" value="1"> 24</label><br>
-  <label><input type="radio" name="jafarQuiz" value="0"> 30</label><br>
-  <button onclick="document.getElementById('jafarResult').textContent='الدرجة: '+(document.querySelector('input[name=jafarQuiz]:checked')?.value==='1'?'100%':'0%')">تصحيح الإجابة</button>
-  <p id="jafarResult">الدرجة تظهر هنا</p>
-</div>
-  </section>`);  
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  render();
+  document.getElementById("saveStatus").textContent =
+    "تم الحفظ على هذا الجهاز.";
 }
 
-loadStudents();
+function render() {
+  document.getElementById("points").textContent = data.points;
+  document.getElementById("done").textContent = data.completed;
+  document.getElementById("level").textContent =
+    data.completed >= 10 ? 3 : data.completed >= 5 ? 2 : 1;
+
+  const root = document.getElementById("tasks");
+  root.innerHTML = "";
+
+  if (!data.tasks.length) {
+    root.textContent = "ماكو مهام بعد. أضف أول مهمة!";
+  }
+
+  data.tasks.forEach(task => {
+    const row = document.createElement("div");
+    row.className = "task";
+
+    const label = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = task.done;
+
+    cb.onchange = () => {
+      task.done = cb.checked;
+      data.completed = data.tasks.filter(t => t.done).length;
+      data.points = data.completed * 10;
+      save();
+    };
+
+    label.append(cb, document.createTextNode(
+      " " + task.student + " — " + task.subject + ": " + task.text
+    ));
+
+    const del = document.createElement("button");
+    del.textContent = "حذف";
+    del.onclick = () => {
+      data.tasks = data.tasks.filter(t => t.id !== task.id);
+      data.completed = data.tasks.filter(t => t.done).length;
+      data.points = data.completed * 10;
+      save();
+    };
+
+    row.append(label, document.createElement("br"), del);
+    root.append(row);
+  });
+
+  document.getElementById("gradeA").textContent =
+    "الدرجة: " + (data.grades.A ?? "لم يُختبر بعد");
+  document.getElementById("gradeJ").textContent =
+    "الدرجة: " + (data.grades.J ?? "لم يُختبر بعد");
+}
+
+function addTask() {
+  const text = document.getElementById("taskText").value.trim();
+  if (!text) {
+    alert("اكتب المهمة أولاً");
+    return;
+  }
+
+  data.tasks.push({
+    id: Date.now(),
+    student: document.getElementById("student").value,
+    subject: document.getElementById("subject").value,
+    text,
+    done: false
+  });
+
+  document.getElementById("taskText").value = "";
+  save();
+}
+
+function checkQuiz(name, grade) {
+  const selected = document.querySelector(
+    'input[name="' + name + '"]:checked'
+  );
+
+  if (!selected) {
+    alert("اختار إجابة أولاً");
+    return;
+  }
+
+  const score = selected.value === "1" ? 100 : 0;
+  data.grades[name === "quizA" ? "A" : "J"] = score;
+  save();
+  document.getElementById(grade).textContent = "الدرجة: " + score + "%";
+}
+
+let seconds = 1200;
+let timerId = null;
+
+function showTimer() {
+  document.getElementById("timer").textContent =
+    String(Math.floor(seconds / 60)).padStart(2,"0") + ":" +
+    String(seconds % 60).padStart(2,"0");
+}
+
+function startTimer() {
+  if (timerId) return;
+  document.getElementById("timerMsg").textContent = "ركز، أنت تكدر! 💪";
+  timerId = setInterval(() => {
+    if (seconds > 0) {
+      seconds--;
+      showTimer();
+    } else {
+      clearInterval(timerId);
+      timerId = null;
+      document.getElementById("timerMsg").textContent =
+        "أحسنت! انتهت جلسة التركيز 🎉";
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerId);
+  timerId = null;
+  document.getElementById("timerMsg").textContent = "الجلسة متوقفة مؤقتاً.";
+}
+
+function resetTimer() {
+  clearInterval(timerId);
+  timerId = null;
+  seconds = 1200;
+  showTimer();
+  document.getElementById("timerMsg").textContent = "استعد للدراسة!";
+}
+
+async function syncFirebase() {
+  const status = document.getElementById("saveStatus");
+  status.textContent = "جاري محاولة المزامنة...";
+
+  try {
+    const response = await fetch(DATABASE_URL + "/studyProgress.json", {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) throw new Error("تعذرت الكتابة");
+    status.textContent = "تمت المزامنة مع Firebase.";
+  } catch (e) {
+    status.textContent =
+      "تعذرت المزامنة. البيانات محفوظة محلياً؛ راجع صلاحيات Firebase.";
+  }
+}
+
+render();
+showTimer();
 </script>
-</html><script src="app.js"></script>
+</body>
+</html>

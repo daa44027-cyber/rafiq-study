@@ -3,26 +3,29 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#176b45">
 <title>رفيق الدراسة 📚</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f8f3;color:#193b2a;font-family:Arial,sans-serif}
+html,body{margin:0;min-height:100%;-webkit-text-size-adjust:100%}
+body{background:#f2f8f3;color:#193b2a;font-family:Arial,sans-serif}
 main{max-width:720px;margin:auto;padding:15px}
 header{background:#176b45;color:white;padding:22px;border-radius:18px}
 section{background:white;padding:16px;margin:14px 0;border-radius:16px;border:1px solid #dcebe1}
 h2{color:#176b45;font-size:20px}
 .student{background:#e8f0ff;padding:12px;border-radius:12px;margin:10px 0}
 button,select,input{font:inherit;padding:12px;border-radius:9px}
-button{background:#176b45;color:white;border:0;margin:5px 0;cursor:pointer}
+button{background:#176b45;color:white;border:0;margin:5px 0;min-height:46px}
 input[type=text],input[type=email],input[type=password],select{
- width:100%;border:1px solid #ccc;margin:6px 0;min-height:48px
+width:100%;border:1px solid #ccc;margin:6px 0;min-height:48px;background:white;color:#193b2a
 }
 input:focus,select:focus{outline:2px solid #78b6ff;outline-offset:1px}
 .task{padding:10px;border-bottom:1px solid #ddd}
 .small{font-size:13px;color:#63766a}
 .status{overflow-wrap:anywhere}
+label{display:block;margin-top:8px}
+input[type=radio],input[type=checkbox]{width:auto;min-height:auto;accent-color:#176b45}
 </style>
 </head>
 <body>
@@ -37,24 +40,15 @@ input:focus,select:focus{outline:2px solid #78b6ff;outline-offset:1px}
 
 <section>
 <h2>🔐 تسجيل الدخول للحفظ السحابي</h2>
-<p>سجّل الدخول بحساب موجود في فايربيس.</p>
-
 <form id="loginForm" autocomplete="on">
 <label for="email">البريد الإلكتروني</label>
-<input id="email" type="email" name="username"
-autocomplete="username" autocapitalize="off"
-spellcheck="false" inputmode="email"
-placeholder="البريد الإلكتروني" required>
+<input id="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="email" placeholder="البريد الإلكتروني" required>
 
 <label for="password">كلمة المرور</label>
-<input id="password" type="password" name="password"
-autocomplete="current-password"
-autocapitalize="off" autocorrect="off"
-spellcheck="false" inputmode="text"
-placeholder="كلمة المرور" required>
+<input id="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" placeholder="كلمة المرور" required>
 
-<button type="submit">تسجيل الدخول والمزامنة</button>
-<button type="button" onclick="logout()">تسجيل الخروج</button>
+<button id="loginButton" type="submit">تسجيل الدخول والمزامنة</button>
+<button type="button" id="logoutButton">تسجيل الخروج</button>
 </form>
 <p id="authStatus" class="status">لم يتم تسجيل الدخول بعد.</p>
 </section>
@@ -75,9 +69,9 @@ placeholder="كلمة المرور" required>
 <h2>⏱️ تحدي التركيز — 20 دقيقة</h2>
 <h1 id="timer" style="text-align:center">20:00</h1>
 <p id="timerMsg">استعد للدراسة!</p>
-<button onclick="startTimer()">ابدأ</button>
-<button onclick="pauseTimer()">إيقاف مؤقت</button>
-<button onclick="resetTimer()">إعادة</button>
+<button type="button" id="startTimer">ابدأ</button>
+<button type="button" id="pauseTimer">إيقاف مؤقت</button>
+<button type="button" id="resetTimer">إعادة</button>
 </section>
 
 <section>
@@ -99,9 +93,8 @@ placeholder="كلمة المرور" required>
 <option>الفيزياء</option>
 </select>
 <label for="taskText">المهمة</label>
-<input id="taskText" type="text" maxlength="140"
-placeholder="مثلاً: حل تمارين الرياضيات">
-<button onclick="addTask()">➕ أضف المهمة</button>
+<input id="taskText" type="text" maxlength="140" placeholder="مثلاً: حل تمارين الرياضيات">
+<button type="button" id="addTask">➕ أضف المهمة</button>
 </section>
 
 <section>
@@ -114,19 +107,19 @@ placeholder="مثلاً: حل تمارين الرياضيات">
 <div class="student">
 <h3>اختبار عباس — الثالث متوسط</h3>
 <p>إذا كان ٣س = ١٨، شكد قيمة س؟</p>
-<label><input type="radio" name="quizA" value="0"> ٣</label><br>
-<label><input type="radio" name="quizA" value="1"> ٦</label><br>
-<label><input type="radio" name="quizA" value="0"> ٩</label><br>
-<button onclick="checkQuiz('quizA','gradeA')">تصحيح الإجابة</button>
+<label><input type="radio" name="quizA" value="0"> ٣</label>
+<label><input type="radio" name="quizA" value="1"> ٦</label>
+<label><input type="radio" name="quizA" value="0"> ٩</label>
+<button type="button" id="checkA">تصحيح الإجابة</button>
 <p id="gradeA">الدرجة: لم يُختبر بعد</p>
 </div>
 <div class="student">
 <h3>اختبار جعفر — الأول متوسط</h3>
 <p>شكد ناتج ٦ × ٤؟</p>
-<label><input type="radio" name="quizJ" value="0"> ١٨</label><br>
-<label><input type="radio" name="quizJ" value="1"> ٢٤</label><br>
-<label><input type="radio" name="quizJ" value="0"> ٣٠</label><br>
-<button onclick="checkQuiz('quizJ','gradeJ')">تصحيح الإجابة</button>
+<label><input type="radio" name="quizJ" value="0"> ١٨</label>
+<label><input type="radio" name="quizJ" value="1"> ٢٤</label>
+<label><input type="radio" name="quizJ" value="0"> ٣٠</label>
+<button type="button" id="checkJ">تصحيح الإجابة</button>
 <p id="gradeJ">الدرجة: لم يُختبر بعد</p>
 </div>
 </section>
@@ -134,98 +127,111 @@ placeholder="مثلاً: حل تمارين الرياضيات">
 <section>
 <h2>☁️ حالة الحفظ</h2>
 <p id="saveStatus" class="status">البيانات محفوظة على هذا الجهاز.</p>
-<button onclick="syncFirebase()">مزامنة مع Firebase الآن</button>
+<button type="button" id="syncButton">مزامنة مع Firebase الآن</button>
 <p class="small">تحتاج المزامنة إلى تسجيل دخول ناجح.</p>
 </section>
 </main>
 
 <script>
-const DATABASE_URL =
-"https://rafiq-study-7ae50-default-rtdb.europe-west1.firebasedatabase.app";
-const API_KEY = "AIzaSyB3EvPYFBRf8XC1mqDjwbiotxkxy9MW0";
-const KEY = "rafiq-study-complete-v1";
-const AUTH_KEY = "rafiq-study-auth-v1";
+"use strict";
 
-let data = {tasks:[],points:0,grades:{},completed:0};
-let auth = null;
+const DATABASE_URL="https://rafiq-study-7ae50-default-rtdb.europe-west1.firebasedatabase.app";
+const API_KEY="AIzaSyB3EvPYFBRf8XC1mqDjwbiotxkxy9MWoM0";
+const DATA_KEY="rafiq-study-complete-v1";
+const AUTH_KEY="rafiq-study-auth-v1";
 
-try {
-  const old = JSON.parse(localStorage.getItem(KEY));
-  if(old) data = {...data,...old};
-  auth = JSON.parse(localStorage.getItem(AUTH_KEY));
-} catch(e) {}
+const el=id=>document.getElementById(id);
+let data={tasks:[],points:0,grades:{},completed:0};
+let auth=null;
+
+try{
+  const old=JSON.parse(localStorage.getItem(DATA_KEY));
+  if(old)data={...data,...old};
+  auth=JSON.parse(localStorage.getItem(AUTH_KEY));
+}catch(e){}
 
 function saveLocal(){
-  localStorage.setItem(KEY,JSON.stringify(data));
+  try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}catch(e){}
   render();
-  document.getElementById("saveStatus").textContent =
-    "تم الحفظ على هذا الجهاز.";
+  el("saveStatus").textContent="تم الحفظ على هذا الجهاز.";
 }
 
 function save(){
   saveLocal();
-  if(auth && auth.idToken) syncFirebase(true);
+  if(auth&&auth.idToken)syncFirebase(true);
 }
 
 function updateTotals(){
-  data.completed = data.tasks.filter(t=>t.done).length;
-  data.points = data.completed*10;
+  data.completed=data.tasks.filter(t=>t.done).length;
+  data.points=data.completed*10;
 }
 
 function render(){
-  document.getElementById("points").textContent=data.points||0;
-  document.getElementById("done").textContent=data.completed||0;
-  document.getElementById("level").textContent=
-    data.completed>=10?3:data.completed>=5?2:1;
+  el("points").textContent=data.points||0;
+  el("done").textContent=data.completed||0;
+  el("level").textContent=data.completed>=10?3:data.completed>=5?2:1;
 
-  const root=document.getElementById("tasks");
-  root.innerHTML="";
+  const root=el("tasks");
+  root.replaceChildren();
 
-  if(!data.tasks.length) root.textContent="ماكو مهام بعد. أضف أول مهمة!";
+  if(!data.tasks.length)root.textContent="ماكو مهام بعد. أضف أول مهمة!";
 
   data.tasks.forEach(task=>{
     const row=document.createElement("div");
     row.className="task";
+
     const label=document.createElement("label");
     const cb=document.createElement("input");
     cb.type="checkbox";
     cb.checked=!!task.done;
-    cb.onchange=()=>{
+
+    cb.addEventListener("change",()=>{
       task.done=cb.checked;
       updateTotals();
       save();
-    };
+    });
+
     label.append(cb,document.createTextNode(
       " "+task.student+" — "+task.subject+": "+task.text
     ));
 
     const del=document.createElement("button");
+    del.type="button";
     del.textContent="حذف";
-    del.onclick=()=>{
+    del.addEventListener("click",()=>{
       data.tasks=data.tasks.filter(t=>t.id!==task.id);
       updateTotals();
       save();
-    };
-    row.append(label,document.createElement("br"),del);
+    });
+
+    row.append(label,del);
     root.append(row);
   });
 
-  document.getElementById("gradeA").textContent=
-    "الدرجة: "+(data.grades.A===undefined?"لم يُختبر بعد":data.grades.A+"%");
-  document.getElementById("gradeJ").textContent=
-    "الدرجة: "+(data.grades.J===undefined?"لم يُختبر بعد":data.grades.J+"%");
+  el("gradeA").textContent="الدرجة: "+
+    (data.grades.A===undefined?"لم يُختبر بعد":data.grades.A+"%");
+
+  el("gradeJ").textContent="الدرجة: "+
+    (data.grades.J===undefined?"لم يُختبر بعد":data.grades.J+"%");
 }
 
 function addTask(){
-  const text=document.getElementById("taskText").value.trim();
-  if(!text){alert("اكتب المهمة أولاً");return;}
+  const text=el("taskText").value.trim();
+  if(!text){
+    alert("اكتب المهمة أولاً");
+    el("taskText").focus();
+    return;
+  }
+
   data.tasks.push({
     id:Date.now(),
-    student:document.getElementById("student").value,
-    subject:document.getElementById("subject").value,
-    text,done:false
+    student:el("student").value,
+    subject:el("subject").value,
+    text,
+    done:false
   });
-  document.getElementById("taskText").value="";
+
+  el("taskText").value="";
   updateTotals();
   save();
 }
@@ -233,42 +239,55 @@ function addTask(){
 function checkQuiz(name,grade){
   const selected=document.querySelector('input[name="'+name+'"]:checked');
   if(!selected){alert("اختار إجابة أولاً");return;}
-  data.grades[name==="quizA"?"A":"J"]=selected.value==="1"?100:0;
+
+  const key=name==="quizA"?"A":"J";
+  data.grades[key]=selected.value==="1"?100:0;
   save();
-  document.getElementById(grade).textContent=
-    "الدرجة: "+data.grades[name==="quizA"?"A":"J"]+"%";
+
+  el(grade).textContent="الدرجة: "+data.grades[key]+"%";
 }
 
 function authError(code){
   const messages={
-    EMAIL_NOT_FOUND:"البريد غير مسجّل.",
+    EMAIL_NOT_FOUND:"البريد غير مسجّل بالبريد وكلمة المرور.",
     INVALID_PASSWORD:"كلمة المرور غير صحيحة.",
     INVALID_LOGIN_CREDENTIALS:"البريد أو كلمة المرور غير صحيحة.",
     USER_DISABLED:"هذا الحساب معطّل.",
-    OPERATION_NOT_ALLOWED:"تسجيل الدخول بالبريد وكلمة المرور غير مفعّل."
+    OPERATION_NOT_ALLOWED:"تسجيل الدخول بالبريد وكلمة المرور غير مفعّل.",
+    API_KEY_INVALID:"مفتاح Firebase غير صحيح.",
+    TOO_MANY_ATTEMPTS_TRY_LATER:"محاولات كثيرة. انتظر قليلاً ثم جرّب."
   };
   return messages[code]||code||"خطأ غير معروف";
 }
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const status=document.getElementById("authStatus");
+el("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email=el("email").value.trim();
+  const password=el("password").value;
+  const status=el("authStatus");
+  const button=el("loginButton");
+
+  if(!email||!password){
+    status.textContent="اكتب البريد وكلمة المرور.";
+    return;
+  }
+
+  button.disabled=true;
   status.textContent="جاري تسجيل الدخول...";
 
   try{
     const response=await fetch(
-      "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+
-      encodeURIComponent(API_KEY),
+      "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),
       {
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({email,password,returnSecureToken:true})
       }
     );
+
     const result=await response.json();
-    if(!response.ok) throw new Error(authError(result.error?.message));
+    if(!response.ok)throw new Error(authError(result.error?.message));
 
     auth={
       idToken:result.idToken,
@@ -276,19 +295,27 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
       localId:result.localId,
       expiresAt:Date.now()+Number(result.expiresIn||3600)*1000
     };
+
     localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
-    document.getElementById("password").value="";
+    el("password").value="";
     status.textContent="تم تسجيل الدخول. جاري جلب البيانات...";
     await loadFirebaseData();
-  }catch(err){
-    status.textContent="تعذر تسجيل الدخول: "+err.message;
+
+  }catch(error){
+    status.textContent="تعذر تسجيل الدخول: "+error.message;
+  }finally{
+    button.disabled=false;
   }
 });
 
 async function getValidToken(){
-  if(!auth?.idToken) throw new Error("سجّل الدخول أولاً.");
-  if(auth.expiresAt && Date.now()<auth.expiresAt-60000) return auth.idToken;
-  if(!auth.refreshToken) throw new Error("انتهت الجلسة. سجّل الدخول مجدداً.");
+  if(!auth?.idToken)throw new Error("سجّل الدخول أولاً.");
+
+  if(auth.expiresAt&&Date.now()<auth.expiresAt-60000){
+    return auth.idToken;
+  }
+
+  if(!auth.refreshToken)throw new Error("انتهت الجلسة. سجّل الدخول مجدداً.");
 
   const response=await fetch(
     "https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(API_KEY),
@@ -301,16 +328,20 @@ async function getValidToken(){
       })
     }
   );
+
   const result=await response.json();
+
   if(!response.ok){
     auth=null;
     localStorage.removeItem(AUTH_KEY);
     throw new Error("انتهت الجلسة. سجّل الدخول مرة ثانية.");
   }
+
   auth.idToken=result.id_token;
   auth.refreshToken=result.refresh_token;
   auth.expiresAt=Date.now()+Number(result.expires_in||3600)*1000;
   localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
+
   return auth.idToken;
 }
 
@@ -323,17 +354,20 @@ async function firebaseRequest(method,token,body){
       ...(body===undefined?{}:{body:JSON.stringify(body)})
     }
   );
+
   const result=await response.json();
-  if(!response.ok) throw new Error(result?.error||"رفض Firebase الطلب.");
+  if(!response.ok)throw new Error(result?.error||"رفض Firebase الطلب.");
   return result;
 }
 
 async function loadFirebaseData(){
-  const status=document.getElementById("saveStatus");
+  const status=el("saveStatus");
+
   try{
     const token=await getValidToken();
     const cloud=await firebaseRequest("GET",token);
-    if(cloud && typeof cloud==="object"){
+
+    if(cloud&&typeof cloud==="object"){
       data={
         tasks:Array.isArray(cloud.tasks)?cloud.tasks:data.tasks,
         points:Number(cloud.points??data.points??0),
@@ -345,23 +379,24 @@ async function loadFirebaseData(){
     }else{
       await syncFirebase();
     }
-    document.getElementById("authStatus").textContent="تم تسجيل الدخول.";
-  }catch(err){
-    document.getElementById("authStatus").textContent=
-      "تعذرت قراءة البيانات: "+err.message;
+
+    el("authStatus").textContent="تم تسجيل الدخول.";
+  }catch(error){
+    el("authStatus").textContent="تعذرت قراءة البيانات: "+error.message;
     status.textContent="البيانات المحلية باقية كما هي.";
   }
 }
 
 async function syncFirebase(silent=false){
-  const status=document.getElementById("saveStatus");
-  if(!silent) status.textContent="جاري محاولة المزامنة...";
+  const status=el("saveStatus");
+  if(!silent)status.textContent="جاري محاولة المزامنة...";
+
   try{
     const token=await getValidToken();
     await firebaseRequest("PUT",token,data);
     status.textContent="تمت المزامنة مع Firebase بنجاح.";
-  }catch(err){
-    status.textContent="تعذرت المزامنة: "+err.message+
+  }catch(error){
+    status.textContent="تعذرت المزامنة: "+error.message+
       " — بياناتك المحلية لم تُحذف.";
   }
 }
@@ -369,43 +404,64 @@ async function syncFirebase(silent=false){
 function logout(){
   auth=null;
   localStorage.removeItem(AUTH_KEY);
-  document.getElementById("authStatus").textContent="تم تسجيل الخروج.";
-  document.getElementById("saveStatus").textContent=
-    "الحفظ المحلي مستمر؛ سجّل الدخول للمزامنة.";
+  el("authStatus").textContent="تم تسجيل الخروج.";
+  el("saveStatus").textContent="الحفظ المحلي مستمر؛ سجّل الدخول للمزامنة.";
 }
+
+el("logoutButton").addEventListener("click",logout);
+el("addTask").addEventListener("click",addTask);
+el("checkA").addEventListener("click",()=>checkQuiz("quizA","gradeA"));
+el("checkJ").addEventListener("click",()=>checkQuiz("quizJ","gradeJ"));
+el("syncButton").addEventListener("click",()=>syncFirebase());
 
 let seconds=1200;
 let timerId=null;
+
 function showTimer(){
-  document.getElementById("timer").textContent=
+  el("timer").textContent=
     String(Math.floor(seconds/60)).padStart(2,"0")+":"+
     String(seconds%60).padStart(2,"0");
 }
+
 function startTimer(){
   if(timerId)return;
-  document.getElementById("timerMsg").textContent="ركز، أنت تكدر! 💪";
+  el("timerMsg").textContent="ركز، أنت تكدر! 💪";
+
   timerId=setInterval(()=>{
-    if(seconds>0){seconds--;showTimer();}
-    else{
-      clearInterval(timerId);timerId=null;
-      document.getElementById("timerMsg").textContent=
-        "أحسنت! انتهت جلسة التركيز 🎉";
+    if(seconds>0){
+      seconds--;
+      showTimer();
+    }else{
+      clearInterval(timerId);
+      timerId=null;
+      el("timerMsg").textContent="أحسنت! انتهت جلسة التركيز 🎉";
     }
   },1000);
 }
+
 function pauseTimer(){
-  clearInterval(timerId);timerId=null;
-  document.getElementById("timerMsg").textContent="الجلسة متوقفة مؤقتاً.";
+  clearInterval(timerId);
+  timerId=null;
+  el("timerMsg").textContent="الجلسة متوقفة مؤقتاً.";
 }
+
 function resetTimer(){
-  clearInterval(timerId);timerId=null;seconds=1200;showTimer();
-  document.getElementById("timerMsg").textContent="استعد للدراسة!";
+  clearInterval(timerId);
+  timerId=null;
+  seconds=1200;
+  showTimer();
+  el("timerMsg").textContent="استعد للدراسة!";
 }
+
+el("startTimer").addEventListener("click",startTimer);
+el("pauseTimer").addEventListener("click",pauseTimer);
+el("resetTimer").addEventListener("click",resetTimer);
 
 render();
 showTimer();
+
 if(auth?.refreshToken){
-  document.getElementById("authStatus").textContent=
+  el("authStatus").textContent=
     "توجد جلسة سابقة. اضغط مزامنة مع Firebase لتحديث البيانات.";
 }
 </script>

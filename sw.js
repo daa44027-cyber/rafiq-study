@@ -1,5 +1,5 @@
-const P='ledger-',V=P+'v2';
-const CORE=['./','./index.html','./key.js','./manifest.webmanifest'],EXTRA=['./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const P='ledger-',V=P+'v3';
+const CORE=['./','./index.html','./manifest.webmanifest'],EXTRA=['./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{
   await c.addAll(CORE);
   await Promise.all(EXTRA.map(u=>c.add(u).catch(()=>{})));

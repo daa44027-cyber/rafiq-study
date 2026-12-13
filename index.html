@@ -140,7 +140,6 @@ h4{margin:14px 0 8px}
   <button class="btn g" id="actClose" style="display:none;margin-top:8px" onclick="$('act').classList.remove('on')">رجوع</button></div></div>
 <div id="toast" class="toast"></div>
 
-<script src="key.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -513,7 +512,7 @@ function importData(){if(locked())return;dlg({t:'استرجاع نسخة',m:'ا�
 })}
 
 // ---------- license ----------
-const PUB=window.PUB||null;
+const PUB={"kty":"EC","crv":"P-256","x":"pD6qjcj3SVJB6dciLkIKwaD3LxJ7k4-PyzWCjFK4SWI","y":"a3NI2OIehvceKPmdPwdpUI_m0vum2sx87DipQrHtIpU"};
 const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 function devId(){let d=gs('devid');if(!d||!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d)){const a=new Uint8Array(8);crypto.getRandomValues(a);d=[...a].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');d=d.slice(0,4)+'-'+d.slice(4);ss('devid',d)}return d}
 const cleanCode=c=>String(c||'').replace(/[\s​-‏‪-‮⁦-⁩﻿]/g,'');
@@ -531,7 +530,7 @@ async function gate(){
   $('ios').style.display=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone?'block':'none';
   const c=gs('lic'),st=c?await licState(c):'none';
   RO=st==='expired';
-  $('actMsg').textContent=!PUB?'⛔ ملف key.js مفقود من الموقع.':st==='expired'?'انتهى اشتراكك. أدخل كود جديد.':st==='bad'?'الكود غير صالح لهذا الجهاز.':'';
+  $('actMsg').textContent=st==='expired'?'انتهى اشتراكك. أدخل كود جديد.':st==='bad'?'الكود غير صالح لهذا الجهاز.':'';
   $('actBk').style.display=st==='bad'&&T.length?'block':'none';
   if(st==='ok'||st==='expired')$('act').classList.remove('on');else showAct();
   refresh();

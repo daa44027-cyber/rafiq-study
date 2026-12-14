@@ -1,24 +1,27 @@
 {
-  "name": "دفتر الديون",
-  "short_name": "دفتر الديون",
-  "description": "دفتر ديون لمحل لحوم وكباب",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f5f9",
-  "theme_color": "#4f46e5",
-  "dir": "rtl",
-  "lang": "ar",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+ "name": "دفتر الديون",
+ "short_name": "دفتر الديون",
+ "description": "إدارة ديون المحل",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#f5f2ea",
+ "theme_color": "#1f7a6d",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
 }
